@@ -13,22 +13,15 @@
 
 
     <!-- AlpineJS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.10.2/cdn.min.js"></script>
 
     <!-- PrismJS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-bash.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet">
 
     <!-- AOS for animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body class="bg-slate-50 font-['Inter']" x-data="{ navOpen: false }">
+<body class="bg-slate-50 font-['Inter']">
     <!-- Navigation -->
     <nav class="fixed w-full bg-white shadow-sm z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,7 +50,7 @@
         <!-- Hero Section -->
         <div class="bg-gradient-to-r from-violet-600 to-purple-600 text-blue">
             <div class="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8">
-                <div data-aos="fade-up" class="text-center">
+                <div class="text-center">
                     <h1 class="text-4xl font-extrabold sm:text-5xl md:text-6xl">
                         AcSecurity
                     </h1>
@@ -84,7 +77,7 @@
 
             <div class="mt-20">
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                    <div data-aos="fade-up" class="pt-6">
+                    <div class="pt-6">
                         <div class="flow-root bg-white rounded-lg px-6 pb-8 shadow-lg">
                             <div class="-mt-6">
                                 <div class="inline-flex items-center justify-center p-3 bg-violet-500 rounded-md shadow-lg">
@@ -98,7 +91,7 @@
                         </div>
                     </div>
 
-                    <div data-aos="fade-up" data-aos-delay="100" class="pt-6">
+                    <div data-aos-delay="100" class="pt-6">
                         <div class="flow-root bg-white rounded-lg px-6 pb-8 shadow-lg">
                             <div class="-mt-6">
                                 <div class="inline-flex items-center justify-center p-3 bg-violet-500 rounded-md shadow-lg">
@@ -112,7 +105,7 @@
                         </div>
                     </div>
 
-                    <div data-aos="fade-up" data-aos-delay="200" class="pt-6">
+                    <div data-aos-delay="200" class="pt-6">
                         <div class="flow-root bg-white rounded-lg px-6 pb-8 shadow-lg">
                             <div class="-mt-6">
                                 <div class="inline-flex items-center justify-center p-3 bg-violet-500 rounded-md shadow-lg">
@@ -131,7 +124,7 @@
 
         <!-- Installation Section -->
         <div id="installation" class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-            <div data-aos="fade-up" class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
                 <div class="px-6 py-8">
                     <h3 class="text-2xl font-bold text-gray-900">Installation</h3>
                     <p class="mt-4 text-gray-600">Use Python 3.12 or later. Install the published release below or run python -m pip install . from the repository root for the local version.</p>
@@ -144,7 +137,7 @@
 
         <!-- Usage Section -->
         <div id="usage" class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-            <div data-aos="fade-up" class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
                 <div class="px-6 py-8">
                     <h3 class="text-2xl font-bold text-gray-900">Usage</h3>
                     <p class="mt-4 text-gray-600">After installing the module, you can use it to scan your application directory for vulnerabilities:</p>
@@ -161,7 +154,7 @@
 
         <p class="max-w-7xl mx-auto px-6">Python Legacy audits the active Python environment. Check issues.txt and any errors in report.json. Earlier reports are saved in history/. Backups go into a sibling backups folder.</p>
         <div id="contributing" class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-            <div data-aos="fade-up" class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
                 <div class="px-6 py-8">
                     <h3 class="text-2xl font-bold text-gray-900">Contributing</h3>
                     <p class="mt-4 text-gray-600">Contributions are welcome! Please follow these steps:</p>
@@ -196,14 +189,6 @@
         </div>
     </footer>
 
-    <!-- AOS Init -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            AOS.init({
-                duration: 800,
-                once: true,
-            });
-        });
-    </script>
+
 </body>
 </html>

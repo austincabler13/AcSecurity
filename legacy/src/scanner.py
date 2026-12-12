@@ -23,7 +23,7 @@ class AcSecurity:
 
     def __init__(self, app_path, output_dir='.'):
         self.app_path = Path(app_path).resolve()
-        self.output = Path(output_dir).resolve()
+        self.output = Path(output_dir).absolute()
         self.backup_path = self.app_path.parent / 'backups'
         self.vulnerabilities = []
         self.errors = []
@@ -54,7 +54,7 @@ class AcSecurity:
                        and not (Path(root) / d).is_junction()]
             for name in files:
                 path = Path(root) / name
-                if path.suffix.lower() in SOURCE and not path.is_symlink():
+                if path.suffix.lower() in SOURCE and not path.is_symlink() and path.is_file():
                     self.python_files |= path.suffix == '.py'
                     self.check_file(path)
 
@@ -118,10 +118,16 @@ class AcSecurity:
             self.vulnerabilities.append('Code quality issues:\n' + result.stdout.strip())
 
     def _save(self, name, content):
+        if self.output.is_symlink() or self.output.is_junction():
+            raise ValueError('Choose a trusted report directory, not a link.')
         self.output.mkdir(parents=True, exist_ok=True)
         target = self.output / name
+        if target.is_symlink() or target.is_junction() or (target.exists() and not target.is_file()):
+            raise ValueError(f'Unsafe report destination: {target}')
         if target.exists():
             archive = self.output / 'history'
+            if archive.is_symlink() or archive.is_junction():
+                raise ValueError('Report history must not be a link.')
             archive.mkdir(exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=archive, prefix=target.stem + '-',
                                              suffix=target.suffix, delete=False) as previous:
@@ -154,6 +160,8 @@ class AcSecurity:
 
     def backup_code(self):
         self.validate()
+        if self.backup_path.is_symlink() or self.backup_path.is_junction():
+            raise ValueError('Backup directory must not be a link.')
         base = self.backup_path.resolve()
         if base.is_relative_to(self.app_path):
             raise ValueError('Backup destination must be outside the project.')
@@ -166,7 +174,10 @@ class AcSecurity:
                     or (Path(root) / n).is_symlink()
                     or (n.lower() == 'backups' and (Path(root) / n).is_dir())]
 
-        return shutil.copytree(self.app_path, dest, ignore=ignore)
+        dest.mkdir(mode=0o700)
+        shutil.copytree(self.app_path, dest, ignore=ignore, dirs_exist_ok=True)
+        dest.chmod(0o700)
+        return dest
 
 
 def main():

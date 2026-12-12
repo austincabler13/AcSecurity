@@ -26,6 +26,12 @@ acsecurity /path/to/project --backup --report --output-dir ./results
 - issues.txt is always written after a scan. --report adds report.json with version, issues and errors. Output defaults to the current directory. Earlier outputs are archived in history/ when replaced.
 - Exit 0 means the checks completed, possibly with findings. Exit 2 means invalid arguments or an incomplete scan. Review errors before relying on the result.
 
+## Safe use
+
+Use a dedicated virtual environment and a trusted working directory. Keep reports and backups outside public or shared folders. They can contain filenames, package details and private source. Do not run the scanner with elevated privileges. Use an isolated sandbox for unfamiliar code. Dependency checks contact external services with installed package names and versions. An unpublished or private dependency may produce an incomplete scan.
+
+The standalone backup helper takes an explicit directory argument. Run python legacy/scripts/backup_script.py /path/to/project. It never removes old backups.
+
 ## Development
 
 The Python entry point is legacy/src/scanner.py. Run tests and build the wheel from the root.
@@ -38,7 +44,7 @@ python -m build
 
 ## Publishing
 
-Push a matching v1.x.y tag on a tested Legacy commit to publish to PyPI using the PYPI_API_TOKEN repository secret. Ordinary branch pushes only build and test.
+Push a matching v1.x.y tag at the tested Legacy branch tip to publish to PyPI using the PYPI_API_TOKEN repository secret. Ordinary branch pushes only build and test.
 
 ## Contributing
 
@@ -53,7 +59,7 @@ Contributions are welcome! Please follow these steps:
 
 ## ⚖️License
 
-This project is licensed under the GNU License. See the [LICENSE](docs/LICENSE) file for details.
+This project is licensed under the GNU General Public License v3. See the [LICENSE](docs/LICENSE) file for details.
 
 ## 🔨Founder
 
@@ -67,10 +73,10 @@ I am the founder of AcSecurity. As the sole developer on this project, I created
 
 ### 🗒️Acknowledgments
 
-If you would like to contribute to this project, please contact me or go to [Contribute](/CONTRIBUTING.md) . As a solo developer, I would love to receive help from individuals interested in my project.
+If you would like to contribute to this project, please contact me or go to [Contribute](CONTRIBUTING.md) . As a solo developer, I would love to receive help from individuals interested in my project.
 
 ## 📛Badges
 
-- [![Python Package](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml/badge.svg)](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml)
+- [![Python Package](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml/badge.svg?branch=Legacy)](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml)
 
 Copyright (C) 2024  Austin Cabler

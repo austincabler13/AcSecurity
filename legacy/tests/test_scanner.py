@@ -82,3 +82,19 @@ class Tests(unittest.TestCase):
             dict(name='local', skip_reason='unpublished')]})), result()]
         self.assertFalse(self.s.scan())
         self.assertIn('unpublished', self.s.errors[0])
+
+    def test_report_rejects_directory(self):
+        (self.s.output / "issues.txt").mkdir(parents=True)
+        with self.assertRaises(ValueError):
+            self.s.write_issues_to_file()
+
+    def test_history_rejects_link(self):
+        self.s.write_issues_to_file()
+        with patch.object(Path, "is_symlink", lambda p: p.name == "history"):
+            with self.assertRaises(ValueError):
+                self.s.write_issues_to_file()
+
+    def test_backup_rejects_link(self):
+        with patch.object(Path, "is_symlink", lambda p: p.name == "backups"):
+            with self.assertRaises(ValueError):
+                self.s.backup_code()
