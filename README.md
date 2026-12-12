@@ -1,6 +1,6 @@
 # AcSecurity 2.0
 
-Active C# development is on **2.0**. The earlier **2.0-Development** branch is retained for reference. For the working Python scanner, see [Legacy](https://github.com/austincabler13/AcSecurity/tree/Legacy).
+Active C# development is on **2.0-Development**. The **2.0** branch is reserved for the full release. For the working Python scanner, see [Legacy](https://github.com/austincabler13/AcSecurity/tree/Legacy).
 
 ## Build and run
 
