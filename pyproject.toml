@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "AcSecurity"
+version = "1.2.5"
+description = "Legacy Python security and quality scanner"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "Austin Cabler", email = "austin_cabler@icloud.com"}]
+license-files = ["docs/LICENSE"]
+dependencies = ["pip-audit>=2.7,<3", "pylint>=3,<5"]
+
+[project.urls]
+Homepage = "https://github.com/austincabler13/AcSecurity"
+Issues = "https://github.com/austincabler13/AcSecurity/issues"
+
+[project.scripts]
+acsecurity = "src.scanner:main"
+
+[tool.setuptools]
+packages = ["src"]
+package-dir = {"" = "legacy"}
+
+[tool.setuptools.package-data]
+src = ["pylintrc"]

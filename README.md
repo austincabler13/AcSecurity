@@ -1,98 +1,46 @@
->Remake in Development with a programming language I can code in
-## 🔒AcSecurity
+# AcSecurity · Python Legacy 1.2.5
 
-AcSecurity is a Python module designed to scan applications for common security vulnerabilities. It checks for hardcoded secrets, dependency vulnerabilities, and code quality issues.
+AcSecurity checks source files for possible hardcoded credentials, runs Pylint on Python projects and uses pip-audit to check installed Python packages. Use the Legacy branch for Python. [2.0-Development](https://github.com/austincabler13/AcSecurity/tree/2.0-Development) is active. The 2.0 branch is reserved for the full C# release.
 
-## 🤷‍♂️Table of Contents
+## Install
 
-- [🔒AcSecurity](#acsecurity)
-  - [🤷‍♂️Table of Contents](#️table-of-contents)
-  - [🆘Installation](#installation)
-  - [🔨Usage](#usage)
-    - [🔥Vulnerabilitie Scan](#vulnerabilitie-scan)
-    - [🔨Command Line Options](#command-line-options)
-    - [🗒️Versions](#️versions)
-    - [🆘Help](#help)
-    - [👍Backups](#backups)
-  - [🔒Reports](#reports)
-  - [😎Features](#features)
-  - [💖Contributing](#contributing)
-  - [⚖️License](#️license)
-  - [🔨Founder](#founder)
-    - [🧑‍💻About the Founder](#about-the-founder)
-    - [🗒️Acknowledgments](#️acknowledgments)
-  - [📛Badges](#badges)
+Use Python 3.12 or later in a virtual environment. From the repository root, run the following to install this checkout.
 
-## 🆘Installation
-
-You can install AcSecurity using `pip`. Open your terminal and run:
-
-```bash
-pip install AcSecurity
-```
-
-Ensure you have Python 3.12.0 and `pip` installed on your machine.
-
-## 🔨Usage
-
-### 🔥Vulnerabilitie Scan
-
-```bash
-  acsecurity /path/to/your/application
-```
-
-- Checks for Vulnerabilities in your Code
-
-### 🔨Command Line Options
-
-- version: Displays the version of AcSecurity.
-- backup: Creates a backup of the application code.
-- report: Generates a JSON report of the vulnerabilities found.
-
-### 🗒️Versions
-
-```bash
+~~~sh
+python -m pip install .
 acsecurity --version
-```
-
-- Checks what Version you have
-
-### 🆘Help
-
-```bash
 acsecurity --help
-```
+~~~
 
-- See what you can do with This Module
+For a published release, use `python -m pip install AcSecurity`.
 
-### 👍Backups
+## Scan
 
-```bash
-python scanner.py /path/to/your/application --backup
-```
+~~~sh
+acsecurity /path/to/project --backup --report --output-dir ./results
+~~~
 
-- Creates a backup of your Code if you Deleted something or Messed something up
+- The directory argument is required. Run from a trusted environment. The dependency check queries online vulnerability services about packages installed in the scanner environment. It does not install or inspect the target's requirements file.
+- Source checks look for quoted assignments in Python, JavaScript, Java, HTML, C, C#, C++ and Lua. Matches need manual review. These checks can miss credentials or flag examples.
+- The optional --backup creates a timestamped copy in a sibling backups directory before scanning. It skips links, junctions and directories named backups. Protect these copies like the source.
+- issues.txt is always written after a scan. --report adds report.json with version, issues and errors. Output defaults to the current directory. Earlier outputs are archived in history/ when replaced.
+- Exit 0 means the checks completed, possibly with findings. Exit 2 means invalid arguments or an incomplete scan. Review errors before relying on the result.
 
-## 🔒Reports
+## Development
 
-```bash
-python scanner.py /path/to/your/application --report
-```
+The Python entry point is legacy/src/scanner.py. Run tests and build the wheel from the root.
 
-- Creates a Report/Overview of your Issues/Vulnerabilities in your project
+~~~sh
+python -m unittest discover -s legacy/tests
+python -m pip install build
+python -m build
+~~~
 
-## 😎Features
+## Publishing
 
-- **Common Vulnerability Checks:** Scans for hardcoded secrets such as passwords or API keys in your code.
-- **Dependency Vulnerability Checks:** Uses `pip-audit` to identify known vulnerabilities in your installed Python packages.
-- **Code Quality Checks:** Uses `pylint` to identify code quality issues and ensure your code adheres to best practices.
-- **Output:** All findings are written to `issues.txt` in the current directory.
-- **Version Info:** Use `--version` to view the version you have.
-- **Help Info:** Use `--help` to get assistance and see what you can do.
-- **Backups** Use `--backup` at the end of your command to allow a backup of your code
-- **Reports:** Use `--report` to get a report/overview of your vulnerabilities
+Push a matching v1.x.y tag on a tested Legacy commit to publish to PyPI using the PYPI_API_TOKEN repository secret. Ordinary branch pushes only build and test.
 
-## 💖Contributing
+## Contributing
 
 Contributions are welcome! Please follow these steps:
 
@@ -105,7 +53,7 @@ Contributions are welcome! Please follow these steps:
 
 ## ⚖️License
 
-This project is licensed under the GNU License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the GNU License. See the [LICENSE](docs/LICENSE) file for details.
 
 ## 🔨Founder
 
@@ -115,7 +63,7 @@ Contact: [austin_cabler@icloud.com](mailto:austin_cabler@icloud.com)
 
 ### 🧑‍💻About the Founder
 
-I am the founder of AcSecurity. As the sole developer on this project, I created AcSecurity to simplify security for users, as tools like Snyk can be challenging to use. I will always strive to make AcSecurity user-friendly.
+I am the founder of AcSecurity. As the sole developer on this project, I created AcSecurity to simplify security for users, and make security checks easier to use. I will always strive to make AcSecurity user-friendly.
 
 ### 🗒️Acknowledgments
 
@@ -123,7 +71,6 @@ If you would like to contribute to this project, please contact me or go to [Con
 
 ## 📛Badges
 
-- [![Snyk Security Analysis](https://github.com/austincabler13/AcSecurity/actions/workflows/snyk-security.yml/badge.svg)](https://github.com/austincabler13/AcSecurity/actions/workflows/snyk-security.yml)
 - [![Python Package](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml/badge.svg)](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml)
 
 Copyright (C) 2024  Austin Cabler

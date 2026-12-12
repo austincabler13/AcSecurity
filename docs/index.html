@@ -62,7 +62,7 @@
                         AcSecurity
                     </h1>
                     <p class="mt-3 max-w-md mx-auto text-base sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
-                        A Python module designed to scan applications for common security vulnerabilities, hardcoded secrets, and code quality issues.
+                        AcSecurity Python Legacy is designed to scan applications for common security vulnerabilities, hardcoded secrets, and code quality issues.
                     </p>
                     <div class="mt-5 max-w-md mx-auto sm:flex sm:justify-center md:mt-8">
                         <div class="rounded-md shadow">
@@ -134,7 +134,7 @@
             <div data-aos="fade-up" class="bg-white rounded-lg shadow-lg overflow-hidden">
                 <div class="px-6 py-8">
                     <h3 class="text-2xl font-bold text-gray-900">Installation</h3>
-                    <p class="mt-4 text-gray-600">Ensure you have Python 3.12.0 and pip installed on your machine.</p>
+                    <p class="mt-4 text-gray-600">Use Python 3.12 or later. Install the published release below or run python -m pip install . from the repository root for the local version.</p>
                     <div class="mt-6">
                         <pre><code class="language-bash">pip install AcSecurity</code></pre>
                     </div>
@@ -153,13 +153,13 @@
                     </div>
                     <p class="mt-4 text-gray-600">Example:</p>
                     <div class="mt-2">
-                        <pre><code class="language-bash">acsecurity /home/user/my_project</code></pre>
+                        <pre><code class="language-bash">acsecurity /home/user/my_project --backup --report --output-dir ./results</code></pre>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Contributing Section -->
+        <p class="max-w-7xl mx-auto px-6">Python Legacy audits the active Python environment. Check issues.txt and any errors in report.json. Earlier reports are saved in history/. Backups go into a sibling backups folder.</p>
         <div id="contributing" class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
             <div data-aos="fade-up" class="bg-white rounded-lg shadow-lg overflow-hidden">
                 <div class="px-6 py-8">
