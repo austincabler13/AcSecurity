@@ -1,4 +1,4 @@
->Remake in Development with a programming language I can code in
+> Use [Legacy](https://github.com/austincabler13/AcSecurity/tree/Legacy) for Python and [2.0-Development](https://github.com/austincabler13/AcSecurity/tree/2.0-Development) for C# development. The 2.0 branch is reserved for release.
 ## 🔒AcSecurity
 
 AcSecurity is a Python module designed to scan applications for common security vulnerabilities. It checks for hardcoded secrets, dependency vulnerabilities, and code quality issues.
@@ -115,7 +115,7 @@ Contact: [austin_cabler@icloud.com](mailto:austin_cabler@icloud.com)
 
 ### 🧑‍💻About the Founder
 
-I am the founder of AcSecurity. As the sole developer on this project, I created AcSecurity to simplify security for users, as tools like Snyk can be challenging to use. I will always strive to make AcSecurity user-friendly.
+I am the founder of AcSecurity. As the sole developer on this project, I created AcSecurity to simplify security for users, and make security checks easier to use. I will always strive to make AcSecurity user-friendly.
 
 ### 🗒️Acknowledgments
 
@@ -123,7 +123,5 @@ If you would like to contribute to this project, please contact me or go to [Con
 
 ## 📛Badges
 
-- [![Snyk Security Analysis](https://github.com/austincabler13/AcSecurity/actions/workflows/snyk-security.yml/badge.svg)](https://github.com/austincabler13/AcSecurity/actions/workflows/snyk-security.yml)
-- [![Python Package](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml/badge.svg)](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml)
 
 Copyright (C) 2024  Austin Cabler

@@ -131,7 +131,7 @@ Contact: [austin_cabler@icloud.com](mailto:austin_cabler@icloud.com)
 
 ### 🧑‍💻About the Founder
 
-I am the founder of AcSecurity. As the sole developer on this project, I created AcSecurity to simplify security for users, as tools like Snyk can be challenging to use. I will always strive to make AcSecurity user-friendly.
+I am the founder of AcSecurity. As the sole developer on this project, I created AcSecurity to simplify security for users, and make security checks easier to use. I will always strive to make AcSecurity user-friendly.
 
 ### 🗒️Acknowledgments
 
@@ -139,7 +139,5 @@ If you would like to contribute to this project, please contact me or go to [Con
 
 ## 📛Badges
 
-- [![Snyk Security Analysis](https://github.com/austincabler13/AcSecurity/actions/workflows/snyk-security.yml/badge.svg)](https://github.com/austincabler13/AcSecurity/actions/workflows/snyk-security.yml)
-- [![Python Package](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml/badge.svg)](https://github.com/austincabler13/AcSecurity/actions/workflows/python-publish.yml)
 
 Copyright (C) 2024  Austin Cabler
