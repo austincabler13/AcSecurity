@@ -1,127 +1,19 @@
-> Use [Legacy](https://github.com/austincabler13/AcSecurity/tree/Legacy) for Python and [2.0-Development](https://github.com/austincabler13/AcSecurity/tree/2.0-Development) for C# development. The 2.0 branch is reserved for release.
-## 🔒AcSecurity
+# AcSecurity
 
-AcSecurity is a Python module designed to scan applications for common security vulnerabilities. It checks for hardcoded secrets, dependency vulnerabilities, and code quality issues.
+Choose the branch for the version you need. This default branch retains the older project snapshot. Use the maintained branch for installation.
 
-## 🤷‍♂️Table of Contents
+| Branch | Purpose |
+| --- | --- |
+| [Legacy](https://github.com/austincabler13/AcSecurity/tree/Legacy) | Python scanner, installation instructions and Python releases |
+| [2.0-Development](https://github.com/austincabler13/AcSecurity/tree/2.0-Development) | Active C# work and .NET build instructions |
+| [2.0](https://github.com/austincabler13/AcSecurity/tree/2.0) | Reserved for the full C# release |
 
-- [🔒AcSecurity](#acsecurity)
-  - [🤷‍♂️Table of Contents](#️table-of-contents)
-  - [🆘Installation](#installation)
-  - [🔨Usage](#usage)
-    - [🔥Vulnerabilitie Scan](#vulnerabilitie-scan)
-    - [🔨Command Line Options](#command-line-options)
-    - [🗒️Versions](#️versions)
-    - [🆘Help](#help)
-    - [👍Backups](#backups)
-  - [🔒Reports](#reports)
-  - [😎Features](#features)
-  - [💖Contributing](#contributing)
-  - [⚖️License](#️license)
-  - [🔨Founder](#founder)
-    - [🧑‍💻About the Founder](#about-the-founder)
-    - [🗒️Acknowledgments](#️acknowledgments)
-  - [📛Badges](#badges)
+## Python users
 
-## 🆘Installation
+Use a dedicated Python 3.12 or newer environment. To install the published package, run **python -m pip install AcSecurity**. For the maintained source, switch to Legacy before installing. Older files and distributions in this branch are historical.
 
-You can install AcSecurity using `pip`. Open your terminal and run:
+## Contributors
 
-```bash
-pip install AcSecurity
-```
+Target pull requests at Legacy for Python or 2.0-Development for C#. The branches have different license files. Read the license in the branch you use. Keep reports and source backups private. Never include credentials or unredacted findings in public issues.
 
-Ensure you have Python 3.12.0 and `pip` installed on your machine.
-
-## 🔨Usage
-
-### 🔥Vulnerabilitie Scan
-
-```bash
-  acsecurity /path/to/your/application
-```
-
-- Checks for Vulnerabilities in your Code
-
-### 🔨Command Line Options
-
-- version: Displays the version of AcSecurity.
-- backup: Creates a backup of the application code.
-- report: Generates a JSON report of the vulnerabilities found.
-
-### 🗒️Versions
-
-```bash
-acsecurity --version
-```
-
-- Checks what Version you have
-
-### 🆘Help
-
-```bash
-acsecurity --help
-```
-
-- See what you can do with This Module
-
-### 👍Backups
-
-```bash
-python scanner.py /path/to/your/application --backup
-```
-
-- Creates a backup of your Code if you Deleted something or Messed something up
-
-## 🔒Reports
-
-```bash
-python scanner.py /path/to/your/application --report
-```
-
-- Creates a Report/Overview of your Issues/Vulnerabilities in your project
-
-## 😎Features
-
-- **Common Vulnerability Checks:** Scans for hardcoded secrets such as passwords or API keys in your code.
-- **Dependency Vulnerability Checks:** Uses `pip-audit` to identify known vulnerabilities in your installed Python packages.
-- **Code Quality Checks:** Uses `pylint` to identify code quality issues and ensure your code adheres to best practices.
-- **Output:** All findings are written to `issues.txt` in the current directory.
-- **Version Info:** Use `--version` to view the version you have.
-- **Help Info:** Use `--help` to get assistance and see what you can do.
-- **Backups** Use `--backup` at the end of your command to allow a backup of your code
-- **Reports:** Use `--report` to get a report/overview of your vulnerabilities
-
-## 💖Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-2. Create a new feature branch.
-3. Make your changes.
-4. Commit your changes with a clear message.
-5. Push your branch to your fork.
-6. Submit a pull request.
-
-## ⚖️License
-
-This project is licensed under the GNU License. See the [LICENSE](LICENSE) file for details.
-
-## 🔨Founder
-
-**Austin Cabler**  
-[GitHub Profile](https://github.com/austincabler13)  
-Contact: [austin_cabler@icloud.com](mailto:austin_cabler@icloud.com)
-
-### 🧑‍💻About the Founder
-
-I am the founder of AcSecurity. As the sole developer on this project, I created AcSecurity to simplify security for users, and make security checks easier to use. I will always strive to make AcSecurity user-friendly.
-
-### 🗒️Acknowledgments
-
-If you would like to contribute to this project, please contact me or go to [Contribute](/CONTRIBUTING.md) . As a solo developer, I would love to receive help from individuals interested in my project.
-
-## 📛Badges
-
-
-Copyright (C) 2024  Austin Cabler
+Created by [Austin Cabler](https://github.com/austincabler13).
