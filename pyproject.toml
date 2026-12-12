@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 authors = [{name = "Austin Cabler", email = "austin_cabler@icloud.com"}]
 license-files = ["docs/LICENSE"]
-dependencies = ["pip-audit>=2.7,<3", "pylint>=3,<5"]
+dependencies = ["pip-audit>=2.7,<3", "pylint>=4.0.9,<5"]
 
 [project.urls]
 Homepage = "https://github.com/austincabler13/AcSecurity"
