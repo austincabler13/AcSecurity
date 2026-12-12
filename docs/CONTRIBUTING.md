@@ -1,18 +1,5 @@
-# Contributing to ProjectName
+# Contributing to AcSecurity 2.0
 
-Thank you for considering contributing to ProjectName! Please follow these guidelines to contribute effectively.
+Work from 2.0-Development and target your pull request there. Reserve 2.0 for releases. Use the .NET 10 SDK and run the build and CLI commands in the [development README](https://github.com/austincabler13/AcSecurity/blob/2.0-Development/README.md). Describe the behavior tested and redact sensitive paths or source details.
 
-## How to Contribute
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Make your changes.
-4. Commit your changes (`git commit -m 'Add new feature'`).
-5. Push to the branch (`git push origin feature-branch`).
-6. Open a Pull Request.
-
-## Code of Conduct
-
-Please adhere to our [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## Copyright (C) 2024  Austin Cabler
+Python changes belong on Legacy. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
