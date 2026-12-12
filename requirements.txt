@@ -1,8 +1,0 @@
-pip-audit
-pylint>=4.0.9,<5
-pytest
-openai
-setuptools
-uuid
-
-## Copyright (C) 2024  Austin Cabler
