@@ -1,5 +1,5 @@
 pip-audit
-pylint==2.15.0
+pylint>=4.0.9,<5
 pytest
 openai
 setuptools

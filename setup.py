@@ -7,7 +7,7 @@ setup(
     packages=find_packages(),
     install_requires=[
         'pip-audit',
-        'pylint',
+        'pylint>=4.0.9,<5',
         'argparse',
         'pytest',
     ],
