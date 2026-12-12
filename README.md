@@ -10,7 +10,7 @@ Choose the branch for the version you need. This default branch retains the olde
 
 ## Python users
 
-Use a dedicated Python 3.12 or newer environment. To install the published package, run **python -m pip install AcSecurity**. For the maintained source, switch to Legacy before installing. Older files and distributions in this branch are historical.
+Use a dedicated Python 3.12 or newer environment. To install the published package, run **python -m pip install AcSecurity**. For the maintained source, switch to Legacy before installing. Older source files in this branch are historical.
 
 ## Contributors
 

@@ -1,0 +1,16 @@
+# Build artifacts
+.build
+
+## IDEs and editors
+.vscode
+__pycache__/
+*.egg-info/
+bin/
+obj/
+build/
+dist/
+backups/
+issues.txt
+report.json
+bandit_report.json
+.venv/
